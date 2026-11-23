@@ -1,0 +1,9 @@
+services:
+  spring-app:
+    build: .
+    container_name: spring-partiel
+
+    ports:
+      - "8081:8080"
+
+    restart: unless-stopped
