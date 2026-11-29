@@ -2,6 +2,8 @@ package com.example.partiel.db;
 
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -9,19 +11,22 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.FetchType;
 
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = DatabaseDescriptor.Tables.TEAM)
 @Getter
 @Setter
-@RequiredArgsConstructor 
+@RequiredArgsConstructor
 public class Team {
 
     @Id
@@ -37,7 +42,7 @@ public class Team {
     private String country;
 
     @Column(name = DatabaseDescriptor.TeamColumns.DESCRIPTION, nullable = false)
-    private String position;
+    private String description;
 
     @Column(name = DatabaseDescriptor.TeamColumns.CREATION_DATE, nullable = false)
     private String creationDate;
@@ -45,6 +50,22 @@ public class Team {
     @Column(name = DatabaseDescriptor.TeamColumns.LAST_MODIFIED, nullable = false)
     private String lastModified;
 
+    @OneToMany(
+        mappedBy = "team",
+        cascade = CascadeType.ALL,
+        fetch = FetchType.LAZY
+    )
+    private List<Player> players = new ArrayList<>();
+
+    public void addPlayer(Player player) {
+        players.add(player);
+        player.setTeam(this);
+    }
+
+    public void removePlayer(Player player) {
+        players.remove(player);
+        player.setTeam(null);
+    }
 
     @PrePersist
     protected void onCreate() {
@@ -56,5 +77,4 @@ public class Team {
     protected void onUpdate() {
         lastModified = String.valueOf(ZonedDateTime.now(ZoneId.of("GMT+1")).toEpochSecond());
     }
-
 }
