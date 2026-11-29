@@ -1,30 +1,37 @@
 spring:
   application:
     name: partiel
+
   profiles:
     default: local
     active: ${SPRING_PROFILES_ACTIVE:local}
+
   datasource:
-    url: jdbc:h2:file:~/demand_db;AUTO_SERVER=TRUE
+    url: jdbc:h2:file:~/football_db;AUTO_SERVER=TRUE
     driver-class-name: org.h2.Driver
     username: username
     password: "password"
+
   h2:
     console:
       enabled: true
       path: /h2-console
+      settings:
+        web-allow-others: true
+
   flyway:
     enabled: false
+
   jpa:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: create-drop
-    show-sql: false # Désactivé pour supprimer les doublons 'Hibernate: ...' sur la sortie standard
+    show-sql: false
     properties:
       hibernate:
-        format_sql: true # Indente et aère le code SQL
-        highlight_sql: true # Colore les mots-clés SQL dans la console (ANSI)
-        use_sql_comments: true # Affiche la requête JPQL / méthode d'origine en commentaire
+        format_sql: true
+        highlight_sql: true
+        use_sql_comments: true
 
 app:
   db-init:
@@ -33,9 +40,9 @@ app:
 logging:
   level:
     root: INFO
-    com.example.demo: DEBUG
-    org.hibernate.SQL: DEBUG # Affiche les requêtes via le logger applicatif avec horodatage
-    org.hibernate.orm.jdbc.bind: TRACE # Affiche la valeur réelle des paramètres substitués (?)
+    com.example.partiel: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
 
 server:
-  port: 8081
+  port: 8080
