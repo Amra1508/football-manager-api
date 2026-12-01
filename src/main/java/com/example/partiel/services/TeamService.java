@@ -55,4 +55,9 @@ public class TeamService {
         return teamMapper.toMsg(saved);
     }
 
+    public void deleteTeam(Long id) {
+        log.info("Deleted team : {}", id);
+        teamRepository.deleteById(id);
+    }
+
 }
