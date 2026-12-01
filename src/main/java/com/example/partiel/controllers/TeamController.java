@@ -1,14 +1,14 @@
 package com.example.partiel.controllers;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.partiel.db.Team;
 import com.example.partiel.mappers.TeamMapper;
-import com.example.partiel.models.response.TeamMsg;
+import com.example.partiel.models.response.PaginateTeam;
 import com.example.partiel.services.TeamService;
 
 import lombok.RequiredArgsConstructor;
@@ -23,11 +23,15 @@ public class TeamController {
     private final TeamMapper teamMapper;
 
     @GetMapping("/teams")
-    public ResponseEntity<List<TeamMsg>> getTeams() {
+    public ResponseEntity<PaginateTeam> getTeams(
+        @RequestParam(name = "index", defaultValue = "0") int index,
+        @RequestParam(name = "search", defaultValue = "") String search,
+        @RequestParam(name = "limit", defaultValue = "25") int limit
+    ) {
 
-        List<Team> teams = teamService.getTeams();
+        Page<Team> teams = teamService.getTeams(index, search, limit);
 
-        List<TeamMsg> result = teamMapper.toListMsg(teams);
+        PaginateTeam result = teamMapper.toPaginatedMsg(teams.getContent(), teams.getSize());
 
         return ResponseEntity.ok(result);
     }
