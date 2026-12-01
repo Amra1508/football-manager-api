@@ -1,7 +1,9 @@
 package com.example.partiel.mappers;
 
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
+import org.mapstruct.MappingTarget;
 
 import com.example.partiel.db.Team;
 import com.example.partiel.models.request.CreateTeam;
@@ -18,5 +20,11 @@ public interface TeamMapper {
     PaginateTeam toPaginatedMsg(List<Team> teams, Integer totalCount);
 
     Team toEntity(CreateTeam request);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "creationDate", ignore = true)
+    @Mapping(target = "lastModified", ignore = true)
+    @Mapping(target = "players", ignore = true)
+    void updateEntity(CreateTeam request, @MappingTarget Team team);
 
 }

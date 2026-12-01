@@ -48,7 +48,7 @@ public class TeamService {
     }
 
     @Transactional
-    public TeamMsg register(CreateTeam request) {
+    public TeamMsg createTeam(CreateTeam request) {
         log.info("Registering new Team with Name: '{}', country: '{}', description: '{}' ", request.getName(), request.getCountry(), request.getDescription());
         Team entity = teamMapper.toEntity(request);
         Team saved = teamRepository.save(entity);
@@ -58,6 +58,21 @@ public class TeamService {
     public void deleteTeam(Long id) {
         log.info("Deleted team : {}", id);
         teamRepository.deleteById(id);
+    }
+
+    @Transactional
+    public Optional<Team> updateTeam(Long id, CreateTeam request) {
+
+        log.info("Updating team with id: {}", id);
+
+        Optional<Team> team = teamRepository.findById(id);
+
+        if (team.isPresent()) {
+            teamMapper.updateEntity(request, team.get());
+            return Optional.of(teamRepository.save(team.get()));
+        }
+
+        return Optional.empty();
     }
 
 }

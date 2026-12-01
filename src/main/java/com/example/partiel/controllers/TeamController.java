@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -59,14 +60,27 @@ public class TeamController {
     
     @PostMapping(value = {"/teams"})
     public ResponseEntity<TeamMsg> registerDemand(@RequestBody @Valid CreateTeam request) { 
-        TeamMsg result = teamService.register(request);
+        TeamMsg result = teamService.createTeam(request);
         return new ResponseEntity<>(result, HttpStatus.CREATED);
     }
 
     @DeleteMapping(value = {"/teams/{id}"})
-    public ResponseEntity<Void> deleteTeam(@PathVariable(required = true) Long id){
+    public ResponseEntity<Void> deleteTeam(@PathVariable(required = true) Long id) {
         teamService.deleteTeam(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+    
+    @PutMapping(value = "/teams/{id}")
+    public ResponseEntity<TeamMsg> updateTeam(@PathVariable Long id, @RequestBody @Valid CreateTeam request) {
+
+        Optional<Team> team = teamService.updateTeam(id, request);
+
+        if (team.isPresent()) {
+            TeamMsg result = teamMapper.toMsg(team.get());
+            return ResponseEntity.ok(result);
+        } else {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
     }
 
 }
