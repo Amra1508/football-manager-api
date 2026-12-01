@@ -1,6 +1,9 @@
 package com.example.partiel.services;
 
 import org.springframework.data.domain.Pageable;
+
+import java.util.Optional;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -29,6 +32,14 @@ public class TeamService {
         Page<Team> teamPage = teamRepository.listTeams(search, pageable);
 
         return teamPage;
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Team> getTeamById(Long id) {
+
+        log.info("Fetching team : {}", id);
+
+        return teamRepository.findById(id);
     }
 
 }

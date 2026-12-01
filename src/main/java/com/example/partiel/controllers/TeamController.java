@@ -1,14 +1,19 @@
 package com.example.partiel.controllers;
 
+import java.util.Optional;
+
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.partiel.db.Team;
 import com.example.partiel.mappers.TeamMapper;
 import com.example.partiel.models.response.PaginateTeam;
+import com.example.partiel.models.response.TeamMsg;
 import com.example.partiel.services.TeamService;
 
 import lombok.RequiredArgsConstructor;
@@ -34,6 +39,17 @@ public class TeamController {
         PaginateTeam result = teamMapper.toPaginatedMsg(teams.getContent(), teams.getSize());
 
         return ResponseEntity.ok(result);
+    }
+
+    @GetMapping(value = {"/teams/{id}"})
+    public ResponseEntity<TeamMsg> getTeam(@PathVariable(required = true) Long id){
+        Optional<Team> team = teamService.getTeamById(id);
+        if(team.isPresent()){
+            TeamMsg result = teamMapper.toMsg(team.get());
+            return ResponseEntity.ok(result);
+        }else{
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
     }
 
 }

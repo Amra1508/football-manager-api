@@ -1,5 +1,7 @@
 package com.example.partiel.repositories;
 
+import java.util.Optional;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -18,5 +20,11 @@ public interface TeamRepository extends JpaRepository<Team, Long>{
             LIKE LOWER(CONCAT('%', TRIM(:search), '%')))
         """)
     Page<Team> listTeams(@Param("search") String search, Pageable pageable);
+
+    @Query("""
+            SELECT t FROM Team t
+            WHERE t.id = :id
+        """)
+    Optional<Team> findById(@Param("id") Long id);
 
 }
