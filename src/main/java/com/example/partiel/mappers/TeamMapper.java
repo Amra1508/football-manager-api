@@ -4,6 +4,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
 
 import com.example.partiel.db.Team;
+import com.example.partiel.models.request.CreateTeam;
 import com.example.partiel.models.response.PaginateTeam;
 import com.example.partiel.models.response.TeamMsg;
 
@@ -15,5 +16,7 @@ public interface TeamMapper {
     TeamMsg toMsg(Team team);
 
     PaginateTeam toPaginatedMsg(List<Team> teams, Integer totalCount);
+
+    Team toEntity(CreateTeam request);
 
 }

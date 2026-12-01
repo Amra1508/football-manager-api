@@ -7,15 +7,19 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.partiel.db.Team;
 import com.example.partiel.mappers.TeamMapper;
+import com.example.partiel.models.request.CreateTeam;
 import com.example.partiel.models.response.PaginateTeam;
 import com.example.partiel.models.response.TeamMsg;
 import com.example.partiel.services.TeamService;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -42,14 +46,20 @@ public class TeamController {
     }
 
     @GetMapping(value = {"/teams/{id}"})
-    public ResponseEntity<TeamMsg> getTeam(@PathVariable(required = true) Long id){
+    public ResponseEntity<TeamMsg> getTeam(@PathVariable(required = true) Long id) {
         Optional<Team> team = teamService.getTeamById(id);
-        if(team.isPresent()){
+        if (team.isPresent()) {
             TeamMsg result = teamMapper.toMsg(team.get());
             return ResponseEntity.ok(result);
-        }else{
+        } else {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
+    }
+    
+    @PostMapping(value = {"/teams"})
+    public ResponseEntity<TeamMsg> registerDemand(@RequestBody @Valid CreateTeam request) { 
+        TeamMsg result = teamService.register(request);
+        return new ResponseEntity<>(result, HttpStatus.CREATED);
     }
 
 }

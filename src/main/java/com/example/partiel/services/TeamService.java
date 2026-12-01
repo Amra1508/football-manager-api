@@ -10,6 +10,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.partiel.db.Team;
+import com.example.partiel.mappers.TeamMapper;
+import com.example.partiel.models.request.CreateTeam;
+import com.example.partiel.models.response.TeamMsg;
 import com.example.partiel.repositories.TeamRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -21,6 +24,8 @@ import lombok.extern.slf4j.Slf4j;
 public class TeamService {
 
     private final TeamRepository teamRepository;
+    private final TeamMapper teamMapper;
+
 
     @Transactional(readOnly = true)
     public Page<Team> getTeams(int index, String search, int limit) {
@@ -40,6 +45,14 @@ public class TeamService {
         log.info("Fetching team : {}", id);
 
         return teamRepository.findById(id);
+    }
+
+    @Transactional
+    public TeamMsg register(CreateTeam request) {
+        log.info("Registering new Team with Name: '{}', country: '{}', description: '{}' ", request.getName(), request.getCountry(), request.getDescription());
+        Team entity = teamMapper.toEntity(request);
+        Team saved = teamRepository.save(entity);
+        return teamMapper.toMsg(saved);
     }
 
 }
