@@ -34,4 +34,9 @@ public class PlayerService {
         return playerMapper.toPlayerMsg(saved);
     }
 
+    public void deletePlayer(Long id, Player player, Long playerId){
+        log.info("Deleted player : {}", playerId);
+        playerRepository.deleteById(playerId);
+    }
+
 }
