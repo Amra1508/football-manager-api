@@ -51,7 +51,7 @@ public class TeamController {
     public ResponseEntity<TeamMsg> getTeam(@PathVariable(required = true) Long id) {
         Optional<Team> team = teamService.getTeamById(id);
         if (team.isPresent()) {
-            TeamMsg result = teamMapper.toMsg(team.get());
+            TeamMsg result = teamMapper.toTeamMsg(team.get());
             return ResponseEntity.ok(result);
         } else {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -59,7 +59,7 @@ public class TeamController {
     }
     
     @PostMapping(value = {"/teams"})
-    public ResponseEntity<TeamMsg> registerDemand(@RequestBody @Valid CreateTeam request) { 
+    public ResponseEntity<TeamMsg> postTeam(@RequestBody @Valid CreateTeam request) { 
         TeamMsg result = teamService.createTeam(request);
         return new ResponseEntity<>(result, HttpStatus.CREATED);
     }
@@ -76,7 +76,7 @@ public class TeamController {
         Optional<Team> team = teamService.updateTeam(id, request);
 
         if (team.isPresent()) {
-            TeamMsg result = teamMapper.toMsg(team.get());
+            TeamMsg result = teamMapper.toTeamMsg(team.get());
             return ResponseEntity.ok(result);
         } else {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);

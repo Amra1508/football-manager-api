@@ -23,6 +23,7 @@ public interface TeamRepository extends JpaRepository<Team, Long>{
 
     @Query("""
             SELECT t FROM Team t
+            LEFT OUTER JOIN FETCH t.players as players
             WHERE t.id = :id
         """)
     Optional<Team> findById(@Param("id") Long id);

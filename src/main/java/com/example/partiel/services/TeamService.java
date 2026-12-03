@@ -52,7 +52,7 @@ public class TeamService {
         log.info("Registering new Team with Name: '{}', country: '{}', description: '{}' ", request.getName(), request.getCountry(), request.getDescription());
         Team entity = teamMapper.toEntity(request);
         Team saved = teamRepository.save(entity);
-        return teamMapper.toMsg(saved);
+        return teamMapper.toTeamMsg(saved);
     }
 
     public void deleteTeam(Long id) {

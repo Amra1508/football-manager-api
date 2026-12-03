@@ -15,10 +15,14 @@ import java.util.List;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface TeamMapper {
 
-    TeamMsg toMsg(Team team);
+    TeamMsg toTeamMsg(Team team);
 
     PaginateTeam toPaginatedMsg(List<Team> teams, Integer totalCount);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "creationDate", ignore = true)
+    @Mapping(target = "lastModified", ignore = true)
+    @Mapping(target = "players", ignore = true)
     Team toEntity(CreateTeam request);
 
     @Mapping(target = "id", ignore = true)
