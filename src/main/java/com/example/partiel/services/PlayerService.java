@@ -7,6 +7,7 @@ import com.example.partiel.db.Player;
 import com.example.partiel.db.Team;
 import com.example.partiel.mappers.PlayerMapper;
 import com.example.partiel.models.request.CreatePlayer;
+import com.example.partiel.models.request.TransferPlayer;
 import com.example.partiel.models.response.PlayerMsg;
 import com.example.partiel.repositories.PlayerRepository;
 import com.example.partiel.repositories.TeamRepository;
@@ -34,9 +35,29 @@ public class PlayerService {
         return playerMapper.toPlayerMsg(saved);
     }
 
-    public void deletePlayer(Long id, Player player, Long playerId){
+    public void deletePlayer(Long id, Player player, Long playerId) {
         log.info("Deleted player : {}", playerId);
         playerRepository.deleteById(playerId);
+    }
+
+    @Transactional
+    public PlayerMsg updatePlayer(Long id, Long playerId, TransferPlayer request) {
+
+        Player player = playerRepository.findById(playerId)
+                .orElseThrow(() -> new EntityNotFoundException("Joueur introuvable"));
+
+        if (!player.getTeam().getId().equals(id)) {
+            throw new EntityNotFoundException("Le joueur n'appartient pas à cette équipe");
+        }
+
+        Team team = teamRepository.findById(request.getTeamId())
+                .orElseThrow(() -> new EntityNotFoundException("Équipe introuvable"));
+
+        player.setTeam(team);
+
+        Player saved = playerRepository.save(player);
+
+        return playerMapper.toPlayerMsg(saved);
     }
 
 }
