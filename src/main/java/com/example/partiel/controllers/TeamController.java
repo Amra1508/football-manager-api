@@ -18,6 +18,7 @@ import com.example.partiel.db.Team;
 import com.example.partiel.mappers.TeamMapper;
 import com.example.partiel.models.request.CreateTeam;
 import com.example.partiel.models.response.PaginateTeam;
+import com.example.partiel.models.response.TeamDetailsMsg;
 import com.example.partiel.models.response.TeamMsg;
 import com.example.partiel.services.TeamService;
 
@@ -48,10 +49,10 @@ public class TeamController {
     }
 
     @GetMapping(value = {"/teams/{id}"})
-    public ResponseEntity<TeamMsg> getTeam(@PathVariable(required = true) Long id) {
+    public ResponseEntity<TeamDetailsMsg> getTeam(@PathVariable(required = true) Long id) {
         Optional<Team> team = teamService.getTeamById(id);
         if (team.isPresent()) {
-            TeamMsg result = teamMapper.toTeamMsg(team.get());
+            TeamDetailsMsg result = teamMapper.toDetailsMsg(team.get());
             return ResponseEntity.ok(result);
         } else {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);

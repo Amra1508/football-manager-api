@@ -8,6 +8,7 @@ import org.mapstruct.MappingTarget;
 import com.example.partiel.db.Team;
 import com.example.partiel.models.request.CreateTeam;
 import com.example.partiel.models.response.PaginateTeam;
+import com.example.partiel.models.response.TeamDetailsMsg;
 import com.example.partiel.models.response.TeamMsg;
 
 import java.util.List;
@@ -16,6 +17,8 @@ import java.util.List;
 public interface TeamMapper {
 
     TeamMsg toTeamMsg(Team team);
+
+    TeamDetailsMsg toDetailsMsg(Team team);
 
     PaginateTeam toPaginatedMsg(List<Team> teams, Integer totalCount);
 
