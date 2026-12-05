@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Football Manager</title>
+  </head>
+
+  <body>
+    <h1>Football Manager</h1>
+
+    <a href="/docs.html">Documentation Swagger</a>
+
+    <h2>Gestion des équipes</h2>
+
+    <button onclick="getTeams()">Afficher les équipes</button>
+    <button onclick="createTeam()">Créer une équipe</button>
+
+    <div id="teams"></div>
+
+    <hr />
+
+    <h2>Détails de l'équipe</h2>
+
+    <div id="details"></div>
+
+    <script>
+      async function api(url, method = "GET", data = null) {
+        const response = await fetch(url, {
+          method: method,
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: data ? JSON.stringify(data) : null,
+        });
+
+        if (!response.ok) {
+          alert("Erreur HTTP : " + response.status);
+          throw new Error("Erreur API");
+        }
+
+        if (response.status !== 204) {
+          return await response.json();
+        }
+      }
+
+      async function getTeams() {
+        const data = await api("/teams");
+
+        const div = document.getElementById("teams");
+
+        div.replaceChildren();
+
+        data.teams.forEach((team) => {
+          const p = document.createElement("p");
+
+          p.textContent = team.id + " - " + team.name + " ";
+
+          const button = document.createElement("button");
+
+          button.textContent = "Voir";
+
+          button.onclick = () => getTeam(team.id);
+
+          p.appendChild(button);
+
+          div.appendChild(p);
+        });
+      }
+
+      async function getTeam(id) {
+        const team = await api("/teams/" + id);
+
+        const div = document.getElementById("details");
+
+        div.replaceChildren();
+
+        const title = document.createElement("h3");
+
+        title.textContent = team.name + " - " + team.country;
+
+        div.appendChild(title);
+
+        addButton(div, "Modifier", () => updateTeam(id));
+
+        addButton(div, "Supprimer", () => deleteTeam(id));
+
+        addButton(div, "Ajouter un joueur", () => createPlayer(id));
+
+        team.players.forEach((player) => {
+          const p = document.createElement("p");
+
+          p.textContent = player.name + " - " + player.position + " ";
+
+          addButton(p, "Transférer", () => transferPlayer(id, player.id));
+
+          addButton(p, "Supprimer", () => deletePlayer(id, player.id));
+
+          div.appendChild(p);
+        });
+      }
+
+      function addButton(parent, text, action) {
+        const button = document.createElement("button");
+
+        button.textContent = text;
+
+        button.onclick = action;
+
+        parent.appendChild(button);
+      }
+
+      async function createTeam() {
+        await api("/teams", "POST", {
+          name: prompt("Nom de l'équipe :"),
+          country: prompt("Pays :"),
+          description: prompt("Description :"),
+        });
+
+        getTeams();
+      }
+
+      async function updateTeam(id) {
+        await api("/teams/" + id, "PUT", {
+          name: prompt("Nouveau nom :"),
+          country: prompt("Nouveau pays :"),
+          description: prompt("Nouvelle description :"),
+        });
+
+        getTeams();
+        getTeam(id);
+      }
+
+      async function deleteTeam(id) {
+        if (confirm("Supprimer cette équipe ?")) {
+          await api("/teams/" + id, "DELETE");
+
+          document.getElementById("details").replaceChildren();
+
+          getTeams();
+        }
+      }
+
+      async function createPlayer(id) {
+        await api("/teams/" + id + "/players", "POST", {
+          name: prompt("Nom du joueur :"),
+          country: prompt("Pays :"),
+          position: prompt("GOALKEEPER, DEFENDER, MIDFIELDER ou ATTACKER :"),
+        });
+
+        getTeam(id);
+      }
+
+      async function transferPlayer(id, playerId) {
+        const teamId = prompt("ID de la nouvelle équipe :");
+
+        if (!teamId) return;
+
+        await api("/teams/" + id + "/players/" + playerId, "PUT", {
+          teamId: Number(teamId),
+        });
+
+        getTeam(id);
+      }
+
+      async function deletePlayer(id, playerId) {
+        if (confirm("Supprimer ce joueur ?")) {
+          await api("/teams/" + id + "/players/" + playerId, "DELETE");
+
+          getTeam(id);
+        }
+      }
+
+      getTeams();
+    </script>
+  </body>
+</html>
