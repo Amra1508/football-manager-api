@@ -2,174 +2,1192 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <title>Football Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Football Manager | Club HQ</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1017;
+        --panel: #121b25;
+        --line: #253440;
+        --muted: #9cabb8;
+        --green: #a4f66e;
+        --ink: #eef5f1;
+        --red: #ff9292;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+      button,
+      a,
+      input,
+      select,
+      textarea {
+        outline-offset: 4px;
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #1c2936;
+        color: var(--ink);
+        padding: 10px 14px;
+        font-weight: 650;
+      }
+      button:hover {
+        border-color: var(--green);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      button.primary {
+        background: var(--green);
+        color: #142218;
+        border-color: var(--green);
+      }
+      button.danger {
+        color: var(--red);
+      }
+      a {
+        color: var(--green);
+        text-decoration: none;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      small,
+      .muted {
+        color: var(--muted);
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 235px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      .sidebar {
+        background: #101820;
+        border-right: 1px solid var(--line);
+        padding: 28px 20px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-size: 19px;
+        font-weight: 900;
+        letter-spacing: -0.7px;
+      }
+      .logo {
+        background: var(--green);
+        color: #142218;
+        border-radius: 12px;
+        padding: 8px;
+        font-size: 21px;
+        font-weight: 950;
+        transform: rotate(-5deg);
+      }
+      .kicker {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--green);
+      }
+      .nav {
+        display: grid;
+        gap: 9px;
+      }
+      .nav a {
+        padding: 12px;
+        border-radius: 8px;
+        color: var(--muted);
+      }
+      .nav a:first-of-type {
+        background: #22332c;
+        color: var(--green);
+      }
+      .sidefoot {
+        margin-top: auto;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #c9a754;
+        margin-right: 8px;
+      }
+      .dot.ok {
+        background: var(--green);
+      }
+      .dot.fail {
+        background: var(--red);
+      }
+      main {
+        padding: 28px 32px 48px;
+        max-width: 1600px;
+        width: 100%;
+        margin: auto;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        gap: 14px;
+      }
+      .top h1 {
+        font-size: 24px;
+        letter-spacing: -1px;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 90% 30%, #387344 0%, transparent 60%),
+          linear-gradient(110deg, #172e29, #14232b);
+        border: 1px solid #375143;
+        border-radius: 18px;
+        padding: 35px;
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .hero h2 {
+        font-size: clamp(29px, 4vw, 48px);
+        line-height: 1.04;
+        letter-spacing: -2px;
+        margin: 12px 0;
+      }
+      .hero p {
+        color: #c3d6c9;
+        max-width: 430px;
+      }
+      .hero-mark {
+        font-size: clamp(60px, 10vw, 140px);
+        font-weight: 950;
+        letter-spacing: -10px;
+        color: #b4ff9b;
+        opacity: 0.21;
+        transform: rotate(-9deg);
+        user-select: none;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin: 18px 0 24px;
+      }
+      .stat,
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+      }
+      .stat {
+        padding: 18px 20px;
+      }
+      .stat strong {
+        display: block;
+        font-size: 30px;
+        letter-spacing: -1px;
+        margin-top: 3px;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(230px, 0.75fr) minmax(0, 1.65fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .panel {
+        padding: 20px;
+        min-width: 0;
+      }
+      .panelhead,
+      .actions,
+      .pager,
+      .clubhead,
+      .sectionhead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .panelhead h2,
+      .sectionhead h3 {
+        font-size: 17px;
+      }
+      .search {
+        margin: 18px 0 12px;
+        width: 100%;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        background: #0d151e;
+        color: var(--ink);
+        border: 1px solid #344450;
+        border-radius: 8px;
+        padding: 11px 12px;
+      }
+      textarea {
+        min-height: 88px;
+        resize: vertical;
+      }
+      .teamlist {
+        display: grid;
+        gap: 8px;
+      }
+      .teamrow {
+        display: flex;
+        text-align: left;
+        width: 100%;
+        align-items: center;
+        gap: 12px;
+        background: #16212c;
+        padding: 12px;
+      }
+      .teamrow.active {
+        border-color: var(--green);
+        background: #22372c;
+      }
+      .teamrow .teamtext {
+        min-width: 0;
+        flex: 1;
+        overflow-wrap: anywhere;
+      }
+      .teamrow small {
+        display: block;
+        font-weight: 400;
+      }
+      .crest {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 40px;
+        height: 46px;
+        background: #344b43;
+        color: #c5ffab;
+        clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+        font-weight: 900;
+        font-size: 14px;
+      }
+      .crest.big {
+        width: 65px;
+        height: 75px;
+        font-size: 23px;
+      }
+      .pager {
+        margin-top: 16px;
+      }
+      .clubhead {
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .clubidentity {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-width: 0;
+      }
+      .clubidentity h2 {
+        font-size: 25px;
+        letter-spacing: -0.7px;
+        overflow-wrap: anywhere;
+      }
+      .clubdesc {
+        margin: 14px 0;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .pitch {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        min-height: 310px;
+        display: grid;
+        grid-template-rows: repeat(4, 1fr);
+        gap: 8px;
+        padding: 23px 15px;
+        background: repeating-linear-gradient(
+          0deg,
+          #1b5938 0,
+          #1b5938 12.5%,
+          #205f3e 12.5%,
+          #205f3e 25%
+        );
+        border: 1px solid #467d53;
+        border-radius: 12px;
+        margin: 16px 0 23px;
+      }
+      .pitch:before {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border: 1px solid #ffffff50;
+        z-index: -1;
+      }
+      .pitch:after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        border-top: 1px solid #ffffff50;
+        z-index: -1;
+      }
+      .circle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 82px;
+        height: 82px;
+        border: 1px solid #ffffff50;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        z-index: -1;
+      }
+      .pitchrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      .pitchplayer {
+        display: grid;
+        place-items: center;
+        gap: 4px;
+        background: none;
+        border: 0;
+        padding: 2px;
+        color: white;
+        font-size: 11px;
+        max-width: 100px;
+        overflow-wrap: anywhere;
+      }
+      .shirt {
+        width: 33px;
+        height: 34px;
+        background: #c5ffab;
+        color: #183122;
+        clip-path: polygon(
+          0 10%,
+          25% 0,
+          37% 13%,
+          63% 13%,
+          75% 0,
+          100% 10%,
+          90% 42%,
+          76% 34%,
+          76% 100%,
+          24% 100%,
+          24% 34%,
+          10% 42%
+        );
+        display: grid;
+        place-items: center;
+        font-weight: 950;
+        font-size: 12px;
+      }
+      .pitchplayer:hover .shirt {
+        background: white;
+      }
+      .emptypos {
+        color: #e0f6e2a8;
+        font-size: 11px;
+        letter-spacing: 1px;
+      }
+      .tablewrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 13px 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--muted);
+      }
+      td button {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+      .pos {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--green);
+        background: #243a2d;
+        padding: 4px 7px;
+        border-radius: 5px;
+      }
+      .avatar {
+        display: inline-grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        background: #293b4a;
+        border-radius: 50%;
+        font-weight: 800;
+        margin-right: 9px;
+      }
+      .empty {
+        padding: 45px 15px;
+        text-align: center;
+        color: var(--muted);
+      }
+      dialog {
+        width: min(480px, calc(100% - 24px));
+        border: 1px solid #405344;
+        border-radius: 17px;
+        background: #17232d;
+        color: var(--ink);
+        padding: 24px;
+        box-shadow: 0 20px 70px #0009;
+      }
+      dialog::backdrop {
+        background: #050a10b8;
+        backdrop-filter: blur(4px);
+      }
+      dialog form {
+        display: grid;
+        gap: 14px;
+      }
+      dialog label {
+        display: grid;
+        gap: 5px;
+        color: #c4d2d7;
+      }
+      dialog .actions {
+        justify-content: flex-end;
+        margin-top: 8px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        right: 22px;
+        max-width: min(420px, calc(100% - 44px));
+        background: #21392c;
+        border: 1px solid #70b47b;
+        padding: 15px 20px;
+        border-radius: 10px;
+        z-index: 10;
+        box-shadow: 0 10px 40px #0005;
+      }
+      .toast.error {
+        background: #40252b;
+        border-color: #c96b72;
+      }
+      .hidden,
+      [hidden] {
+        display: none !important;
+      }
+      .loading {
+        opacity: 0.65;
+      }
+      .foot {
+        margin-top: 24px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .pill {
+        border: 1px solid #455b4d;
+        color: #c7e9bc;
+        padding: 5px 9px;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      @media (max-width: 1050px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          height: auto;
+          position: static;
+          flex-direction: row;
+          align-items: center;
+          padding: 15px 20px;
+          gap: 20px;
+        }
+        .nav {
+          display: flex;
+          margin-left: auto;
+        }
+        .nav .kicker,
+        .sidefoot {
+          display: none;
+        }
+        .workspace {
+          grid-template-columns: minmax(200px, 1fr) minmax(0, 1.8fr);
+        }
+      }
+      @media (max-width: 720px) {
+        main {
+          padding: 16px;
+        }
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 24px;
+        }
+        .hero-mark {
+          display: none;
+        }
+        .stats {
+          gap: 7px;
+        }
+        .stat {
+          padding: 12px;
+        }
+        .stat strong {
+          font-size: 24px;
+        }
+        .stat small {
+          font-size: 11px;
+        }
+        .sidebar {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .nav {
+          margin-left: 0;
+        }
+        .nav a {
+          padding: 6px;
+        }
+        .top h1 {
+          font-size: 19px;
+        }
+        .panel {
+          padding: 14px;
+        }
+        .clubhead .actions {
+          width: 100%;
+        }
+      }
+    </style>
   </head>
-
   <body>
-    <h1>Football Manager</h1>
-
-    <a href="/docs.html">Documentation Swagger</a>
-
-    <h2>Gestion des équipes</h2>
-
-    <button onclick="getTeams()">Afficher les équipes</button>
-    <button onclick="createTeam()">Créer une équipe</button>
-
-    <div id="teams"></div>
-
-    <hr />
-
-    <h2>Détails de l'équipe</h2>
-
-    <div id="details"></div>
-
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="logo">FM</span>
+          <div>
+            Football Manager
+            <div class="kicker">Club headquarters</div>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Navigation">
+          <span class="kicker">Management</span
+          ><a href="#dashboard">◈ &nbsp; Tableau de bord</a
+          ><a href="#squad">▦ &nbsp; Effectif & mercato</a
+          ><a href="/docs.html">↗ &nbsp; Swagger API</a>
+        </nav>
+        <div class="sidefoot">
+          <span id="statusDot" class="dot"></span
+          ><span id="status">Connexion API…</span>
+          <p class="muted">Spring Boot · H2</p>
+        </div>
+      </aside>
+      <main id="dashboard">
+        <div class="top">
+          <div>
+            <div class="kicker">Centre de gestion</div>
+            <h1>Vue d’ensemble</h1>
+          </div>
+          <button id="refresh">↻ Actualiser</button>
+        </div>
+        <section class="hero">
+          <div>
+            <span class="pill">SAISON · MANAGEMENT</span>
+            <h2>Le jeu commence<br />dans les bureaux.</h2>
+            <p>
+              Construis ton club, compose ton effectif et pilote chaque
+              transfert depuis ton centre de gestion.
+            </p>
+          </div>
+          <div class="hero-mark" aria-hidden="true">90'</div>
+        </section>
+        <div class="stats">
+          <div class="stat">
+            <small>Équipes sur la page</small><strong id="teamCount">—</strong>
+          </div>
+          <div class="stat">
+            <small>Joueurs du club sélectionné</small
+            ><strong id="playerCount">—</strong>
+          </div>
+          <div class="stat">
+            <small>Postes représentés</small
+            ><strong id="positionCount">—</strong>
+          </div>
+        </div>
+        <div class="workspace">
+          <section class="panel">
+            <div class="panelhead">
+              <h2>Les clubs</h2>
+              <button class="primary" id="newTeam">+ Nouveau</button>
+            </div>
+            <input
+              class="search"
+              id="search"
+              type="search"
+              placeholder="Rechercher un club…"
+              aria-label="Rechercher un club"
+            />
+            <div id="teams" class="teamlist" aria-live="polite"></div>
+            <div class="pager">
+              <button id="prev">←</button><small id="page">Page 1</small
+              ><button id="next">→</button>
+            </div>
+          </section>
+          <section class="panel" id="squad">
+            <div id="details" class="empty">
+              Sélectionne un club pour découvrir son effectif.
+            </div>
+          </section>
+        </div>
+        <footer class="foot">
+          Football Manager · ESGI · Interface connectée à l’API REST
+        </footer>
+      </main>
+    </div>
+    <dialog id="modal">
+      <form id="modalForm">
+        <div class="panelhead">
+          <h2 id="modalTitle"></h2>
+          <button type="button" id="closeModal" aria-label="Fermer">✕</button>
+        </div>
+        <div id="fields" style="display: grid; gap: 12px"></div>
+        <p id="formError" role="alert" style="color: var(--red)"></p>
+        <div class="actions">
+          <button type="button" id="cancel">Annuler</button
+          ><button type="submit" class="primary" id="submit">
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast hidden" id="toast" role="status"></div>
     <script>
-      async function api(url, method = "GET", data = null) {
-        const response = await fetch(url, {
-          method: method,
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: data ? JSON.stringify(data) : null,
-        });
-
-        if (!response.ok) {
-          alert("Erreur HTTP : " + response.status);
-          throw new Error("Erreur API");
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const positions = {
+        GOALKEEPER: "Gardien",
+        DEFENDER: "Défenseur",
+        MIDFIELDER: "Milieu",
+        ATTACKER: "Attaquant",
+      };
+      const shortPos = {
+        GOALKEEPER: "GB",
+        DEFENDER: "DEF",
+        MIDFIELDER: "MIL",
+        ATTACKER: "ATT",
+      };
+      let page = 0,
+        limit = 8,
+        teams = [],
+        active = null,
+        selected = null,
+        listVersion = 0,
+        detailVersion = 0,
+        toastTimer,
+        modalAction = null,
+        busy = false;
+      function el(tag, cls, text) {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined) n.textContent = text;
+        return n;
+      }
+      function button(text, action, cls = "") {
+        const b = el("button", cls, text);
+        b.type = "button";
+        b.onclick = action;
+        return b;
+      }
+      function initials(name) {
+        return (
+          String(name || "?")
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((x) => x[0] || "")
+            .join("")
+            .toUpperCase() || "?"
+        );
+      }
+      function notify(text, error = false) {
+        clearTimeout(toastTimer);
+        $("toast").textContent = text;
+        $("toast").className = "toast" + (error ? " error" : "");
+        toastTimer = setTimeout(() => $("toast").classList.add("hidden"), 4200);
+      }
+      function status(ok) {
+        $("statusDot").className = "dot " + (ok ? "ok" : "fail");
+        $("status").textContent = ok ? "API connectée" : "API indisponible";
+      }
+      async function api(url, method = "GET", data) {
+        let response;
+        try {
+          response = await fetch(url, {
+            method,
+            headers:
+              data === undefined ? {} : { "Content-Type": "application/json" },
+            body: data === undefined ? undefined : JSON.stringify(data),
+          });
+        } catch (e) {
+          status(false);
+          throw new Error("Impossible de joindre Spring Boot.");
         }
-
-        if (response.status !== 204) {
-          return await response.json();
+        const text = await response.text();
+        let result;
+        try {
+          result = text ? JSON.parse(text) : null;
+        } catch {
+          result = null;
+        }
+        if (!response.ok)
+          throw new Error(result?.message || "Erreur HTTP " + response.status);
+        return result;
+      }
+      async function getTeams(newPage = page, auto = true) {
+        const v = ++listVersion;
+        try {
+          const q = new URLSearchParams({
+            index: newPage,
+            limit,
+            search: $("search").value,
+          });
+          const data = await api("/teams?" + q);
+          if (v !== listVersion) return;
+          if (!Array.isArray(data?.teams))
+            throw new Error("Réponse teams inattendue");
+          status(true);
+          if (!data.teams.length && newPage > 0)
+            return getTeams(newPage - 1, auto);
+          page = newPage;
+          teams = data.teams;
+          renderTeams();
+          $("teamCount").textContent = teams.length;
+          $("page").textContent = "Page " + (page + 1);
+          $("prev").disabled = page === 0;
+          $("next").disabled = teams.length < limit;
+          if (auto && selected === null && teams.length)
+            await getTeam(teams[0].id);
+        } catch (e) {
+          if (v === listVersion) {
+            notify(e.message, true);
+            if (!teams.length) $("teams").textContent = e.message;
+          }
         }
       }
-
-      async function getTeams() {
-        const data = await api("/teams");
-
-        const div = document.getElementById("teams");
-
-        div.replaceChildren();
-
-        data.teams.forEach((team) => {
-          const p = document.createElement("p");
-
-          p.textContent = team.id + " - " + team.name + " ";
-
-          const button = document.createElement("button");
-
-          button.textContent = "Voir";
-
-          button.onclick = () => getTeam(team.id);
-
-          p.appendChild(button);
-
-          div.appendChild(p);
+      function renderTeams() {
+        const list = $("teams");
+        list.replaceChildren();
+        if (!teams.length) list.append(el("p", "empty", "Aucun club trouvé."));
+        teams.forEach((t) => {
+          const b = button(
+            "",
+            () => getTeam(t.id),
+            "teamrow" + (String(t.id) === String(selected) ? " active" : ""),
+          );
+          const text = el("span", "teamtext");
+          text.append(
+            el("strong", "", t.name),
+            el("small", "", t.country + " · #" + t.id),
+          );
+          b.append(
+            el("span", "crest", initials(t.name)),
+            text,
+            el("span", "muted", "›"),
+          );
+          list.append(b);
         });
       }
-
       async function getTeam(id) {
-        const team = await api("/teams/" + id);
-
-        const div = document.getElementById("details");
-
-        div.replaceChildren();
-
-        const title = document.createElement("h3");
-
-        title.textContent = team.name + " - " + team.country;
-
-        div.appendChild(title);
-
-        addButton(div, "Modifier", () => updateTeam(id));
-
-        addButton(div, "Supprimer", () => deleteTeam(id));
-
-        addButton(div, "Ajouter un joueur", () => createPlayer(id));
-
-        team.players.forEach((player) => {
-          const p = document.createElement("p");
-
-          p.textContent = player.name + " - " + player.position + " ";
-
-          addButton(p, "Transférer", () => transferPlayer(id, player.id));
-
-          addButton(p, "Supprimer", () => deletePlayer(id, player.id));
-
-          div.appendChild(p);
-        });
-      }
-
-      function addButton(parent, text, action) {
-        const button = document.createElement("button");
-
-        button.textContent = text;
-
-        button.onclick = action;
-
-        parent.appendChild(button);
-      }
-
-      async function createTeam() {
-        await api("/teams", "POST", {
-          name: prompt("Nom de l'équipe :"),
-          country: prompt("Pays :"),
-          description: prompt("Description :"),
-        });
-
-        getTeams();
-      }
-
-      async function updateTeam(id) {
-        await api("/teams/" + id, "PUT", {
-          name: prompt("Nouveau nom :"),
-          country: prompt("Nouveau pays :"),
-          description: prompt("Nouvelle description :"),
-        });
-
-        getTeams();
-        getTeam(id);
-      }
-
-      async function deleteTeam(id) {
-        if (confirm("Supprimer cette équipe ?")) {
-          await api("/teams/" + id, "DELETE");
-
-          document.getElementById("details").replaceChildren();
-
-          getTeams();
+        const v = ++detailVersion;
+        selected = id;
+        active = null;
+        renderTeams();
+        $("details").className = "empty";
+        $("details").textContent = "Chargement du club…";
+        $("playerCount").textContent = "—";
+        $("positionCount").textContent = "—";
+        try {
+          const t = await api("/teams/" + encodeURIComponent(id));
+          if (v !== detailVersion) return;
+          active = t;
+          renderDetails();
+        } catch (e) {
+          if (v === detailVersion) {
+            $("details").textContent = e.message;
+            notify(e.message, true);
+          }
         }
       }
-
-      async function createPlayer(id) {
-        await api("/teams/" + id + "/players", "POST", {
-          name: prompt("Nom du joueur :"),
-          country: prompt("Pays :"),
-          position: prompt("GOALKEEPER, DEFENDER, MIDFIELDER ou ATTACKER :"),
-        });
-
-        getTeam(id);
+      function clearDetails() {
+        ++detailVersion;
+        selected = null;
+        active = null;
+        renderTeams();
+        $("details").className = "empty";
+        $("details").textContent =
+          "Sélectionne un club pour découvrir son effectif.";
+        $("playerCount").textContent = "—";
+        $("positionCount").textContent = "—";
       }
-
-      async function transferPlayer(id, playerId) {
-        const teamId = prompt("ID de la nouvelle équipe :");
-
-        if (!teamId) return;
-
-        await api("/teams/" + id + "/players/" + playerId, "PUT", {
-          teamId: Number(teamId),
+      function renderDetails() {
+        const t = active,
+          players = t.players || [],
+          d = $("details");
+        d.className = "";
+        d.replaceChildren();
+        $("playerCount").textContent = players.length;
+        $("positionCount").textContent =
+          new Set(players.map((p) => p.position)).size + "/4";
+        const head = el("div", "clubhead"),
+          identity = el("div", "clubidentity"),
+          text = el("div");
+        text.append(
+          el("div", "kicker", t.country || "Club"),
+          el("h2", "", t.name),
+          el("small", "", "Club #" + t.id),
+        );
+        identity.append(el("div", "crest big", initials(t.name)), text);
+        const actions = el("div", "actions");
+        actions.append(
+          button("Modifier", () => teamForm(t)),
+          button("Supprimer", () => deleteTeam(t), "danger"),
+        );
+        head.append(identity, actions);
+        d.append(
+          head,
+          el("p", "clubdesc", t.description || "Aucune description."),
+        );
+        const pitchHead = el("div", "sectionhead");
+        pitchHead.append(
+          el("h3", "", "Terrain tactique"),
+          el("small", "", "Répartition par poste"),
+        );
+        d.append(pitchHead);
+        const pitch = el("div", "pitch");
+        pitch.append(el("div", "circle"));
+        ["ATTACKER", "MIDFIELDER", "DEFENDER", "GOALKEEPER"].forEach((pos) => {
+          const row = el("div", "pitchrow");
+          const group = players.filter((p) => p.position === pos);
+          if (!group.length)
+            row.append(el("span", "emptypos", positions[pos] + " · vacant"));
+          group.forEach((p) => {
+            const b = button("", () => playerInfo(p), "pitchplayer");
+            b.title = p.name + " — " + positions[pos];
+            b.append(
+              el("span", "shirt", shortPos[pos]),
+              el("span", "", p.name),
+            );
+            row.append(b);
+          });
+          pitch.append(row);
         });
-
-        getTeam(id);
+        d.append(pitch);
+        const squadHead = el("div", "sectionhead");
+        squadHead.append(
+          el("h3", "", "Effectif · " + players.length),
+          button("+ Recruter", () => playerForm(t.id), "primary"),
+        );
+        d.append(squadHead);
+        if (!players.length) {
+          d.append(
+            el("p", "empty", "Aucun joueur. Recrute ton premier talent !"),
+          );
+          return;
+        }
+        const wrap = el("div", "tablewrap"),
+          table = el("table"),
+          thead = el("thead"),
+          tr = el("tr");
+        ["Joueur", "Poste", "Pays", "Mercato"].forEach((s) =>
+          tr.append(el("th", "", s)),
+        );
+        thead.append(tr);
+        table.append(thead);
+        const body = el("tbody");
+        players.forEach((p) => {
+          const tr = el("tr"),
+            name = el("td");
+          name.append(
+            el("span", "avatar", initials(p.name)),
+            document.createTextNode(p.name),
+          );
+          const pos = el("td");
+          pos.append(el("span", "pos", positions[p.position] || p.position));
+          const act = el("td");
+          act.append(
+            button("Transférer", () => transferForm(t.id, p)),
+            document.createTextNode(" "),
+            button("Retirer", () => deletePlayer(t.id, p), "danger"),
+          );
+          tr.append(name, pos, el("td", "", p.country || "—"), act);
+          body.append(tr);
+        });
+        table.append(body);
+        wrap.append(table);
+        d.append(wrap);
       }
-
-      async function deletePlayer(id, playerId) {
-        if (confirm("Supprimer ce joueur ?")) {
-          await api("/teams/" + id + "/players/" + playerId, "DELETE");
-
-          getTeam(id);
+      function playerInfo(p) {
+        notify(
+          p.name +
+            " · " +
+            (positions[p.position] || p.position) +
+            " · " +
+            (p.country || "Pays non renseigné"),
+        );
+      }
+      function field(name, label, value = "", type = "text", max) {
+        const l = el("label", "", label),
+          input = el(type === "textarea" ? "textarea" : "input");
+        input.name = name;
+        input.value = value ?? "";
+        input.required = true;
+        if (type !== "textarea") input.type = type;
+        if (max) input.maxLength = max;
+        l.append(input);
+        return l;
+      }
+      function selectField(name, label, options) {
+        const l = el("label", "", label),
+          s = el("select");
+        s.name = name;
+        s.required = true;
+        const placeholder = el("option", "", "Choisir…");
+        placeholder.value = "";
+        placeholder.disabled = true;
+        placeholder.selected = true;
+        s.append(placeholder);
+        options.forEach(([v, text]) => {
+          const o = el("option", "", text);
+          o.value = v;
+          s.append(o);
+        });
+        l.append(s);
+        return l;
+      }
+      function openModal(
+        title,
+        fields,
+        action,
+        submit = "Enregistrer",
+        danger = false,
+      ) {
+        if (busy) return;
+        $("modalTitle").textContent = title;
+        $("fields").replaceChildren(...fields);
+        $("formError").textContent = "";
+        $("submit").textContent = submit;
+        $("submit").className = danger ? "danger" : "primary";
+        modalAction = action;
+        $("modal").showModal();
+      }
+      function closeModal() {
+        if (!busy) $("modal").close();
+      }
+      $("closeModal").onclick = closeModal;
+      $("cancel").onclick = closeModal;
+      $("modal").addEventListener("cancel", (e) => {
+        if (busy) e.preventDefault();
+      });
+      $("modalForm").onsubmit = async (e) => {
+        e.preventDefault();
+        if (busy) return;
+        busy = true;
+        $("submit").disabled = true;
+        $("cancel").disabled = true;
+        $("closeModal").disabled = true;
+        $("formError").textContent = "";
+        try {
+          await modalAction(Object.fromEntries(new FormData(e.target)));
+          $("modal").close();
+        } catch (err) {
+          $("formError").textContent = err.message;
+        } finally {
+          busy = false;
+          $("submit").disabled = false;
+          $("cancel").disabled = false;
+          $("closeModal").disabled = false;
+        }
+      };
+      function teamForm(t = null) {
+        openModal(
+          t ? "Modifier " + t.name : "Créer un club",
+          [
+            field("name", "Nom du club", t?.name, "text", 255),
+            field("country", "Pays", t?.country, "text", 1000),
+            field(
+              "description",
+              "Description",
+              t?.description,
+              "textarea",
+              255,
+            ),
+          ],
+          async (data) => {
+            const result = await api(
+              t ? "/teams/" + t.id : "/teams",
+              t ? "PUT" : "POST",
+              data,
+            );
+            notify(t ? "Club modifié !" : "Club créé !");
+            await getTeams(t ? page : 0, false);
+            await getTeam(result?.id ?? t?.id);
+          },
+        );
+      }
+      function deleteTeam(t) {
+        openModal(
+          "Supprimer le club ?",
+          [
+            el(
+              "p",
+              "",
+              "Le club " +
+                t.name +
+                " et tous ses joueurs seront supprimés définitivement.",
+            ),
+          ],
+          async () => {
+            await api("/teams/" + t.id, "DELETE");
+            clearDetails();
+            notify("Club supprimé.");
+            await getTeams(page);
+          },
+          "Supprimer",
+          true,
+        );
+      }
+      function playerForm(id) {
+        openModal(
+          "Recruter un joueur",
+          [
+            field("name", "Nom du joueur", "", "text", 255),
+            field("country", "Pays", "", "text", 1000),
+            selectField("position", "Poste", Object.entries(positions)),
+          ],
+          async (data) => {
+            await api("/teams/" + id + "/players", "POST", data);
+            notify("Nouveau joueur recruté !");
+            await getTeam(id);
+          },
+          "Recruter",
+        );
+      }
+      async function transferForm(id, p) {
+        try {
+          const all = [];
+          let i = 0;
+          while (true) {
+            const data = await api("/teams?index=" + i + "&limit=25&search=");
+            const batch = data.teams || [];
+            all.push(...batch);
+            if (batch.length < 25) break;
+            i++;
+            if (i > 200) throw new Error("Trop de pages à charger.");
+          }
+          const options = all
+            .filter((t) => String(t.id) !== String(id))
+            .map((t) => [t.id, t.name + " · #" + t.id]);
+          if (!options.length) {
+            notify("Aucun autre club disponible.", true);
+            return;
+          }
+          openModal(
+            "Transférer " + p.name,
+            [selectField("teamId", "Club de destination", options)],
+            async (data) => {
+              await api("/teams/" + id + "/players/" + p.id, "PUT", {
+                teamId: Number(data.teamId),
+              });
+              notify("Transfert effectué !");
+              await getTeam(id);
+            },
+            "Confirmer le transfert",
+          );
+        } catch (e) {
+          notify(e.message, true);
         }
       }
-
+      function deletePlayer(id, p) {
+        openModal(
+          "Retirer " + p.name + " ?",
+          [
+            el(
+              "p",
+              "",
+              "Ce joueur sera supprimé définitivement de la base de données.",
+            ),
+          ],
+          async () => {
+            await api("/teams/" + id + "/players/" + p.id, "DELETE");
+            notify("Joueur supprimé.");
+            await getTeam(id);
+          },
+          "Supprimer",
+          true,
+        );
+      }
+      $("newTeam").onclick = () => teamForm();
+      $("prev").onclick = () => getTeams(Math.max(0, page - 1));
+      $("next").onclick = () => getTeams(page + 1);
+      $("refresh").onclick = async () => {
+        await getTeams(page, false);
+        if (selected !== null) await getTeam(selected);
+        else if (teams.length) await getTeam(teams[0].id);
+      };
+      let searchTimer;
+      $("search").oninput = () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => getTeams(0), 250);
+      };
       getTeams();
     </script>
   </body>
