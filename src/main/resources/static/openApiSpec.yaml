@@ -1,0 +1,232 @@
+openapi: 3.0.3
+
+info:
+  title: Football API
+  description: API de gestion des équipes et des joueurs
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8081
+
+tags:
+  - name: Teams
+    description: Gestion des équipes
+  - name: Players
+    description: Gestion des joueurs
+
+paths:
+  /teams:
+    get:
+      tags:
+        - Teams
+      summary: Récupérer toutes les équipes
+      parameters:
+        - name: index
+          in: query
+          schema:
+            type: integer
+            default: 0
+
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 25
+
+        - name: search
+          in: query
+          schema:
+            type: string
+
+      responses:
+        "200":
+          description: Liste des équipes
+
+    post:
+      tags:
+        - Teams
+      summary: Créer une équipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTeam"
+
+      responses:
+        "201":
+          description: Équipe créée
+        "400":
+          description: Données invalides
+
+  /teams/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+
+    get:
+      tags:
+        - Teams
+      summary: Récupérer une équipe par son ID
+      responses:
+        "200":
+          description: Équipe trouvée
+        "404":
+          description: Équipe introuvable
+
+    put:
+      tags:
+        - Teams
+      summary: Modifier une équipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTeam"
+
+      responses:
+        "200":
+          description: Équipe modifiée
+        "400":
+          description: Données invalides
+        "404":
+          description: Équipe introuvable
+
+    delete:
+      tags:
+        - Teams
+      summary: Supprimer une équipe
+      responses:
+        "204":
+          description: Équipe supprimée
+        "404":
+          description: Équipe introuvable
+
+  /teams/{id}/players:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+
+    post:
+      tags:
+        - Players
+      summary: Ajouter un joueur à une équipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePlayer"
+
+      responses:
+        "200":
+          description: Joueur créé
+        "400":
+          description: Données invalides
+        "404":
+          description: Équipe introuvable
+
+  /teams/{id}/players/{playerId}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+
+      - name: playerId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+
+    put:
+      tags:
+        - Players
+      summary: Transférer un joueur
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransferPlayer"
+
+      responses:
+        "200":
+          description: Joueur transféré
+        "400":
+          description: Données invalides
+        "404":
+          description: Ressource introuvable
+
+    delete:
+      tags:
+        - Players
+      summary: Supprimer un joueur
+      responses:
+        "204":
+          description: Joueur supprimé
+        "404":
+          description: Joueur introuvable
+
+components:
+  schemas:
+    CreateTeam:
+      type: object
+      required:
+        - name
+        - country
+        - description
+      properties:
+        name:
+          type: string
+          example: Paris Saint-Germain
+        country:
+          type: string
+          example: France
+        description:
+          type: string
+          example: Club de football parisien
+
+    CreatePlayer:
+      type: object
+      required:
+        - name
+        - country
+        - position
+      properties:
+        name:
+          type: string
+          example: Bob
+        country:
+          type: string
+          example: France
+        position:
+          type: string
+          enum:
+            - GOALKEEPER
+            - DEFENDER
+            - MIDFIELDER
+            - ATTACKER
+
+    TransferPlayer:
+      type: object
+      required:
+        - teamId
+      properties:
+        teamId:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 2
