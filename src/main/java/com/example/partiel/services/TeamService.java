@@ -2,8 +2,6 @@ package com.example.partiel.services;
 
 import org.springframework.data.domain.Pageable;
 
-import java.util.Optional;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -15,6 +13,7 @@ import com.example.partiel.models.request.CreateTeam;
 import com.example.partiel.models.response.TeamMsg;
 import com.example.partiel.repositories.TeamRepository;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -40,11 +39,11 @@ public class TeamService {
     }
 
     @Transactional(readOnly = true)
-    public Optional<Team> getTeamById(Long id) {
+    public Team getTeamById(Long id) {
 
         log.info("Fetching team : {}", id);
 
-        return teamRepository.findById(id);
+        return teamRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Équipe introuvable"));
     }
 
     @Transactional
@@ -55,24 +54,24 @@ public class TeamService {
         return teamMapper.toTeamMsg(saved);
     }
 
+    @Transactional
     public void deleteTeam(Long id) {
-        log.info("Deleted team : {}", id);
-        teamRepository.deleteById(id);
+
+        Team team = teamRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Équipe introuvable"));
+
+        teamRepository.delete(team);
     }
 
     @Transactional
-    public Optional<Team> updateTeam(Long id, CreateTeam request) {
+    public Team updateTeam(Long id, CreateTeam request) {
 
         log.info("Updating team with id: {}", id);
 
-        Optional<Team> team = teamRepository.findById(id);
+        Team team = teamRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Équipe introuvable"));
 
-        if (team.isPresent()) {
-            teamMapper.updateEntity(request, team.get());
-            return Optional.of(teamRepository.save(team.get()));
-        }
+        teamMapper.updateEntity(request, team);
 
-        return Optional.empty();
+        return teamRepository.save(team);
     }
 
 }

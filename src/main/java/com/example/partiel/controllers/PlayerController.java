@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.partiel.db.Player;
 import com.example.partiel.models.request.CreatePlayer;
 import com.example.partiel.models.request.TransferPlayer;
 import com.example.partiel.models.response.PlayerMsg;
@@ -33,10 +32,13 @@ public class PlayerController {
         return ResponseEntity.ok(player);
     }
 
-    @DeleteMapping(value = {"/teams/{id}/players/{playerId}"})
-    public ResponseEntity<Void> deletePlayer(@PathVariable(required = true) Long id, Player player,
-            @PathVariable(required = true) Long playerId) {
-        playerService.deletePlayer(id, player, playerId);
+    @DeleteMapping("/teams/{id}/players/{playerId}")
+    public ResponseEntity<Void> deletePlayer(
+            @PathVariable Long id,
+            @PathVariable Long playerId) {
+
+        playerService.deletePlayer(id, playerId);
+
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
     

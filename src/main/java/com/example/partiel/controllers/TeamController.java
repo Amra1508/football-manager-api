@@ -1,7 +1,5 @@
 package com.example.partiel.controllers;
 
-import java.util.Optional;
-
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -48,15 +46,12 @@ public class TeamController {
         return ResponseEntity.ok(result);
     }
 
-    @GetMapping(value = {"/teams/{id}"})
-    public ResponseEntity<TeamDetailsMsg> getTeam(@PathVariable(required = true) Long id) {
-        Optional<Team> team = teamService.getTeamById(id);
-        if (team.isPresent()) {
-            TeamDetailsMsg result = teamMapper.toDetailsMsg(team.get());
-            return ResponseEntity.ok(result);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+    @GetMapping("/teams/{id}")
+    public ResponseEntity<TeamDetailsMsg> getTeam(@PathVariable Long id) {
+
+        Team team = teamService.getTeamById(id);
+
+        return ResponseEntity.ok(teamMapper.toDetailsMsg(team));
     }
     
     @PostMapping(value = {"/teams"})
@@ -71,17 +66,14 @@ public class TeamController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
     
-    @PutMapping(value = "/teams/{id}")
-    public ResponseEntity<TeamMsg> updateTeam(@PathVariable Long id, @RequestBody @Valid CreateTeam request) {
+    @PutMapping("/teams/{id}")
+    public ResponseEntity<TeamMsg> updateTeam(
+            @PathVariable Long id,
+            @RequestBody @Valid CreateTeam request) {
 
-        Optional<Team> team = teamService.updateTeam(id, request);
+        Team team = teamService.updateTeam(id, request);
 
-        if (team.isPresent()) {
-            TeamMsg result = teamMapper.toTeamMsg(team.get());
-            return ResponseEntity.ok(result);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+        return ResponseEntity.ok(teamMapper.toTeamMsg(team));
     }
 
 }
