@@ -128,7 +128,7 @@ paths:
               $ref: "#/components/schemas/CreatePlayer"
 
       responses:
-        "200":
+        "201":
           description: Joueur créé
         "400":
           description: Données invalides
