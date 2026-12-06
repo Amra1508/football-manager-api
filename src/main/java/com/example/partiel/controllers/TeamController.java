@@ -41,7 +41,7 @@ public class TeamController {
 
         Page<Team> teams = teamService.getTeams(index, search, limit);
 
-        PaginateTeam result = teamMapper.toPaginatedMsg(teams.getContent(), teams.getSize());
+        PaginateTeam result = teamMapper.toPaginatedMsg(teams.getContent(),teams.getTotalElements());
 
         return ResponseEntity.ok(result);
     }

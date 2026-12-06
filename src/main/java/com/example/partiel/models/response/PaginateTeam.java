@@ -10,6 +10,6 @@ public class PaginateTeam {
 
     List<TeamMsg> teams = new ArrayList<>();
 
-    Integer totalCount;
+    Long totalCount;
     
 }

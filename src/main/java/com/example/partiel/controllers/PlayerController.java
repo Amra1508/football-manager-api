@@ -29,7 +29,7 @@ public class PlayerController {
     @PostMapping(value = {"/teams/{id}/players"})
     public ResponseEntity<PlayerMsg> postPlayer(@PathVariable(required = true) Long id, @RequestBody @Valid CreatePlayer request) { 
         PlayerMsg player = playerService.postPlayer(id, request);
-        return ResponseEntity.ok(player);
+        return new ResponseEntity<>(player, HttpStatus.CREATED);
     }
 
     @DeleteMapping("/teams/{id}/players/{playerId}")

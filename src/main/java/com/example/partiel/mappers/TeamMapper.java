@@ -20,7 +20,7 @@ public interface TeamMapper {
 
     TeamDetailsMsg toDetailsMsg(Team team);
 
-    PaginateTeam toPaginatedMsg(List<Team> teams, Integer totalCount);
+    PaginateTeam toPaginatedMsg(List<Team> teams, long totalCount);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "creationDate", ignore = true)
