@@ -3,7 +3,9 @@ package com.example.partiel.db;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,9 +14,13 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.FetchType;
 
@@ -56,6 +62,28 @@ public class Team {
         fetch = FetchType.LAZY
     )
     private List<Player> players = new ArrayList<>();
+
+    @OneToOne(
+    cascade = CascadeType.ALL,
+    fetch = FetchType.LAZY
+    )
+    @JoinColumn(
+        name = DatabaseDescriptor.TeamColumns.STADIUM_ID,
+        unique = true
+    )
+    private Stadium stadium;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = DatabaseDescriptor.Tables.TEAM_COMPETITION,
+        joinColumns = @JoinColumn(
+            name = DatabaseDescriptor.TeamCompetitionColumns.TEAM_ID
+        ),
+        inverseJoinColumns = @JoinColumn(
+            name = DatabaseDescriptor.TeamCompetitionColumns.COMPETITION_ID
+        )
+    )
+    private Set<Competition> competitions = new HashSet<>();
 
     public void addPlayer(Player player) {
         players.add(player);

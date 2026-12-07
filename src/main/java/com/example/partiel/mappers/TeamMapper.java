@@ -22,6 +22,9 @@ public interface TeamMapper {
 
     PaginateTeam toPaginatedMsg(List<Team> teams, long totalCount);
 
+    @Mapping(target = "stadium", ignore = true)
+    @Mapping(target = "competitions", ignore = true)
+
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "creationDate", ignore = true)
     @Mapping(target = "lastModified", ignore = true)
