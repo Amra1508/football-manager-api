@@ -35,6 +35,8 @@ public interface TeamMapper {
     @Mapping(target = "creationDate", ignore = true)
     @Mapping(target = "lastModified", ignore = true)
     @Mapping(target = "players", ignore = true)
+    @Mapping(target = "competitions", ignore = true)
+    @Mapping(target = "stadium", ignore = true)
     void updateEntity(CreateTeam request, @MappingTarget Team team);
 
 }
